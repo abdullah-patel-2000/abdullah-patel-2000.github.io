@@ -1,1 +1,504 @@
-<h1> Hello </h1>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullah Patel | Python Developer & CS Student</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        primary: '#3B82F6',
+                        accent: '#06B6D4',
+                        darkBg: '#070B14',
+                        cardBg: '#0F172A'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Custom 2026 Ambient Mesh & Glass Utilities */
+        body {
+            background-color: #070B14;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.10) 0px, transparent 50%);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 10px 40px -10px rgba(59, 130, 246, 0.15);
+        }
+        .grid-pattern {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="text-slate-100 font-sans antialiased selection:bg-primary selection:text-white grid-pattern">
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-darkBg/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="text-xl font-bold tracking-tight flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center group-hover:scale-105 transition">
+                    <i class="fa-brands fa-python text-primary text-lg"></i>
+                </div>
+                <span>Abdullah<span class="text-primary">.dev</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-white transition">About</a>
+                <a href="#skills" class="hover:text-white transition">Stack</a>
+                <a href="#projects" class="hover:text-white transition">Projects</a>
+                <a href="#contact" class="hover:text-white transition">Contact</a>
+            </nav>
+
+            <!-- Actions & Mobile Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="https://github.com/abdullah-patel-2000" target="_blank" rel="noopener" class="hidden sm:flex bg-white/5 hover:bg-white/10 border border-white/10 text-white px-4 py-2 rounded-xl text-sm font-semibold transition items-center gap-2">
+                    <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cardBg/95 backdrop-blur-xl border-b border-white/10 px-6 py-4 space-y-3">
+            <a href="#about" class="block py-2 text-slate-300 hover:text-primary font-medium mobile-link">About</a>
+            <a href="#skills" class="block py-2 text-slate-300 hover:text-primary font-medium mobile-link">Tech Stack</a>
+            <a href="#projects" class="block py-2 text-slate-300 hover:text-primary font-medium mobile-link">Projects</a>
+            <a href="#contact" class="block py-2 text-slate-300 hover:text-primary font-medium mobile-link">Contact</a>
+            <a href="https://github.com/abdullah-patel-2000" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-primary font-semibold pt-2">
+                <i class="fa-brands fa-github"></i> GitHub Profile
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section with Interactive Terminal -->
+    <section class="min-h-screen flex items-center pt-28 pb-16 px-6 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Content -->
+            <div class="lg:col-span-7 text-left">
+                <div class="inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    Available for Collaborations & Internships
+                </div>
+                
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
+                    Building scalable backends & <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-cyan-400 to-emerald-400">smart Python tools.</span>
+                </h1>
+                
+                <p class="text-base sm:text-lg text-slate-400 max-w-xl mb-8 leading-relaxed">
+                    Hi, I'm <strong class="text-slate-200">Abdullah Patel</strong> — a Computer Science student specializing in Python automation, high-speed FastAPI microservices, and clean algorithmic architecture.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="bg-primary hover:bg-blue-600 text-white font-semibold px-6 py-3.5 rounded-xl transition shadow-lg shadow-primary/25 flex items-center gap-2">
+                        Explore Projects <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#contact" class="glass-card hover:bg-white/5 text-slate-200 font-semibold px-6 py-3.5 rounded-xl transition">
+                        Get in Touch
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Interactive Python Terminal -->
+            <div class="lg:col-span-5">
+                <div class="glass-card rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+                    <!-- Terminal Header -->
+                    <div class="bg-slate-900/90 px-4 py-3 border-b border-white/5 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                        </div>
+                        <span class="text-xs font-mono text-slate-400">abdullah@dev: ~/portfolio</span>
+                        <i class="fa-brands fa-python text-slate-500 text-sm"></i>
+                    </div>
+                    
+                    <!-- Terminal Body -->
+                    <div class="p-5 font-mono text-xs sm:text-sm space-y-3 min-h-[260px] flex flex-col justify-between bg-[#090D16]/90">
+                        <div id="terminal-output" class="space-y-2 text-slate-300">
+                            <p class="text-slate-500"># Click a command below to inspect profile:</p>
+                            <p><span class="text-emerald-400">➜</span> <span class="text-cyan-400">~</span> python3 intro.py</p>
+                            <p class="text-slate-300 pl-3 border-l-2 border-primary/40">
+                                { "name": "Abdullah Patel", "github": "abdullah-patel-2000", "focus": ["Python", "FastAPI", "Algorithms"] }
+                            </p>
+                        </div>
+
+                        <!-- Interactive Command Buttons -->
+                        <div class="pt-4 border-t border-white/5">
+                            <p class="text-[11px] text-slate-500 mb-2">RUN COMMAND:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="runCommand('whoami')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-primary/20 hover:text-primary border border-white/10 transition text-xs">
+                                    ./whoami
+                                </button>
+                                <button onclick="runCommand('stack')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-primary/20 hover:text-primary border border-white/10 transition text-xs">
+                                    ./stack
+                                </button>
+                                <button onclick="runCommand('leetcode')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-primary/20 hover:text-primary border border-white/10 transition text-xs">
+                                    ./stats
+                                </button>
+                                <button onclick="runCommand('clear')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-rose-500/20 hover:text-rose-400 border border-white/10 transition text-xs">
+                                    clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Bento Grid About Section -->
+    <section id="about" class="py-24 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-12">
+                <span class="text-primary font-mono text-xs uppercase tracking-widest">01 // Overview</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-1">About Me</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Main Bio Card -->
+                <div class="md:col-span-2 glass-card p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary text-xl mb-6">
+                            <i class="fa-solid fa-terminal"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-white">Engineering with Clarity & Purpose</h3>
+                        <p class="text-slate-300 leading-relaxed mb-4">
+                            I am a dedicated Computer Science student deeply immersed in the Python ecosystem. Whether architecting asynchronous REST APIs with FastAPI, automating repetitive workflows, or optimizing data structures, I focus on writing maintainable, production-grade code.
+                        </p>
+                        <p class="text-slate-400 leading-relaxed">
+                            Outside coursework, I actively contribute to open-source repositories, sharpen problem-solving skills on LeetCode, and explore modern backend deployment pipelines.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Side Bento Stats -->
+                <div class="space-y-6">
+                    <div class="glass-card p-6 rounded-3xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 text-sm">Primary Focus</span>
+                            <i class="fa-solid fa-server text-cyan-400"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-white">Backend & CLI</p>
+                        <p class="text-xs text-slate-400 mt-1">FastAPI, Flask, AsyncIO & Automation</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400 text-sm">Problem Solving</span>
+                            <i class="fa-solid fa-code-branch text-emerald-400"></i>
+                        </div>
+                        <p class="text-2xl font-bold text-white">Data Structures</p>
+                        <p class="text-xs text-slate-400 mt-1">Algorithmic optimization & clean complexity</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-3xl bg-gradient-to-br from-primary/10 to-transparent">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-300 text-sm">Current Status</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        </div>
+                        <p class="text-lg font-bold text-white">CS Student (2026)</p>
+                        <p class="text-xs text-slate-400 mt-1">Open to open-source & junior backend roles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="skills" class="py-24 px-6 border-t border-white/5 bg-slate-950/40">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-primary font-mono text-xs uppercase tracking-widest">02 // Capabilities</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-1">Tech Stack & Ecosystem</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">Core languages, frameworks, and developer tools I use to turn concepts into reliable software.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+                <div class="glass-card p-6 rounded-2xl transition group">
+                    <div class="w-12 h-12 rounded-xl bg-yellow-400/10 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i class="fa-brands fa-python text-2xl text-yellow-400"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Python 3.12+</h3>
+                    <p class="text-xs text-slate-400 mt-1">AsyncIO, Typing, OOP, Scripting</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl transition group">
+                    <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-bolt text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">FastAPI & Flask</h3>
+                    <p class="text-xs text-slate-400 mt-1">REST APIs, Pydantic, JWT Auth</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl transition group">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-400/10 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-database text-2xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">SQL & Databases</h3>
+                    <p class="text-xs text-slate-400 mt-1">PostgreSQL, SQLite, SQLAlchemy</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl transition group">
+                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                        <i class="fa-brands fa-git-alt text-2xl text-orange-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Git & DevOps</h3>
+                    <p class="text-xs text-slate-400 mt-1">GitHub Actions, Linux, Docker basics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Projects Section -->
+    <section id="projects" class="py-24 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-primary font-mono text-xs uppercase tracking-widest">03 // Portfolio</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-1">Featured Projects</h2>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="inline-flex p-1 rounded-xl bg-white/5 border border-white/10 self-start">
+                    <button onclick="filterProjects('all', this)" class="filter-btn active px-4 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white transition">All</button>
+                    <button onclick="filterProjects('backend', this)" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">Backend</button>
+                    <button onclick="filterProjects('automation', this)" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">Automation</button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6" id="projects-grid">
+                <!-- Project 1 -->
+                <div data-category="automation" class="project-card glass-card p-7 rounded-3xl flex flex-col justify-between transition group">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">CLI & Automation</span>
+                            <a href="https://github.com/abdullah-patel-2000" target="_blank" rel="noopener" aria-label="GitHub Repo" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-primary/20 flex items-center justify-center text-slate-300 hover:text-primary transition">
+                                <i class="fa-brands fa-github text-lg"></i>
+                            </a>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition">Automated Task CLI</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            A fast command-line productivity engine built in Python for organizing student deadlines, scheduling terminal reminders, and exporting JSON/Markdown reports.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                        <div class="flex gap-2 text-xs font-mono text-slate-300">
+                            <span class="bg-white/5 px-2.5 py-1 rounded-md">Python</span>
+                            <span class="bg-white/5 px-2.5 py-1 rounded-md">Click</span>
+                            <span class="bg-white/5 px-2.5 py-1 rounded-md">Rich</span>
+                        </div>
+                        <button onclick="openModal('cli')" class="text-xs font-semibold text-primary hover:underline flex items-center gap-1">
+                            Inspect Code <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div data-category="backend" class="project-card glass-card p-7 rounded-3xl flex flex-col justify-between transition group">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono bg-primary/10 text-primary border border-primary/20">REST Architecture</span>
+                            <a href="https://github.com/abdullah-patel-2000" target="_blank" rel="noopener" aria-label="GitHub Repo" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-primary/20 flex items-center justify-center text-slate-300 hover:text-primary transition">
+                                <i class="fa-brands fa-github text-lg"></i>
+                            </a>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition">REST API Microservice</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            A lightweight asynchronous backend built with FastAPI featuring OAuth2 JWT token authentication, rate-limiting middleware, and SQLAlchemy ORM integration.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                        <div class="flex gap-2 text-xs font-mono text-slate-300">
+                            <span class="bg-white/5 px-2.5 py-1 rounded-md">FastAPI</span>
+                            <span class="bg-white/5 px-2.5 py-1 rounded-md">SQLite</span>
+                            <span class="bg-white/5 px-2.5 py-1 rounded-md">JWT</span>
+                        </div>
+                        <button onclick="openModal('api')" class="text-xs font-semibold text-primary hover:underline flex items-center gap-1">
+                            Inspect Code <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 border-t border-white/5">
+        <div class="max-w-4xl mx-auto glass-card rounded-3xl p-8 sm:p-14 text-center relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <span class="text-primary font-mono text-xs uppercase tracking-widest">04 // Next Steps</span>
+            <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">Let's Build Something Together</h2>
+            <p class="text-slate-400 max-w-xl mx-auto mb-8 text-sm sm:text-base">
+                Have a project idea, open-source collaboration, or internship opportunity? Reach out directly via email or connect on GitHub.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="mailto:your.email@example.com" class="bg-primary hover:bg-blue-600 text-white font-semibold px-6 py-3.5 rounded-xl flex items-center gap-2.5 transition shadow-lg shadow-primary/25">
+                    <i class="fa-solid fa-envelope"></i> Send an Email
+                </a>
+                <button onclick="copyEmail()" class="bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-semibold px-6 py-3.5 rounded-xl flex items-center gap-2.5 transition">
+                    <i class="fa-regular fa-copy"></i> <span id="copy-text">Copy Email</span>
+                </button>
+                <a href="https://github.com/abdullah-patel-2000" target="_blank" rel="noopener" class="bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-semibold px-6 py-3.5 rounded-xl flex items-center gap-2.5 transition">
+                    <i class="fa-brands fa-github"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clean Footer -->
+    <footer class="py-8 border-t border-white/5 text-center text-xs sm:text-sm text-slate-500">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Abdullah Patel — Engineered with Python & Tailwind CSS.</p>
+            <div class="flex items-center gap-5 text-slate-400">
+                <a href="https://github.com/abdullah-patel-2000" target="_blank" rel="noopener" class="hover:text-white transition">GitHub</a>
+                <a href="#projects" class="hover:text-white transition">Projects</a>
+                <a href="#about" class="hover:text-white transition">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Code Snippet Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card bg-[#0B1120] border border-white/15 rounded-2xl max-w-xl w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <h3 id="modal-title" class="font-bold text-lg text-white">Project Architecture</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="mt-4">
+                <p id="modal-desc" class="text-sm text-slate-300 mb-4"></p>
+                <pre class="bg-black/60 border border-white/10 rounded-xl p-4 font-mono text-xs text-cyan-300 overflow-x-auto"><code id="modal-code"></code></pre>
+            </div>
+            <div class="mt-6 flex justify-end gap-3">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold">Close</button>
+                <a href="https://github.com/abdullah-patel-2000" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-primary hover:bg-blue-600 text-white text-xs font-semibold flex items-center gap-2">
+                    <i class="fa-brands fa-github"></i> View Source
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Interactive Terminal Commands
+        const terminalOutput = document.getElementById('terminal-output');
+        const commands = {
+            whoami: `<p><span class="text-emerald-400">➜</span> ./whoami</p>
+                     <p class="text-slate-300 pl-3 border-l-2 border-primary/40">Abdullah Patel (@abdullah-patel-2000) — CS Student passionate about clean Python architecture, APIs & open-source.</p>`,
+            stack: `<p><span class="text-emerald-400">➜</span> ./stack</p>
+                    <p class="text-cyan-300 pl-3 border-l-2 border-cyan-400/40">['Python 3.12', 'FastAPI', 'Flask', 'PostgreSQL', 'SQLite', 'Git']</p>`,
+            leetcode: `<p><span class="text-emerald-400">➜</span> ./stats</p>
+                       <p class="text-emerald-300 pl-3 border-l-2 border-emerald-400/40">Focus: Algorithms, Data Structures, Async REST Services & CLI Automation.</p>`
+        };
+
+        function runCommand(cmd) {
+            if (cmd === 'clear') {
+                terminalOutput.innerHTML = `<p class="text-slate-500"># Terminal cleared. Select a command below:</p>`;
+                return;
+            }
+            terminalOutput.innerHTML = commands[cmd];
+        }
+
+        // 3. Project Filtering
+        function filterProjects(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-primary', 'text-white');
+                b.classList.add('text-slate-400');
+            });
+            btn.classList.add('bg-primary', 'text-white');
+            btn.classList.remove('text-slate-400');
+
+            document.querySelectorAll('.project-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 4. Project Code Modal
+        const modalData = {
+            cli: {
+                title: 'Automated Task CLI — Sample Architecture',
+                desc: 'Built with Click and Rich for color-coded terminal task queues and local JSON persistence.',
+                code: `@click.command()\n@click.option('--priority', default='medium', help='Task priority level')\ndef add_task(title: str, priority: str):\n    task = TaskStore.create(title=title, priority=priority)\n    console.print(f"[bold green]✓ Added:[/] {task.title} [{priority}]")`
+            },
+            api: {
+                title: 'REST API Microservice — FastAPI Endpoint',
+                desc: 'Asynchronous route validation with Pydantic v2 and dependency-injected JWT authentication.',
+                code: `@app.post("/api/v1/items", response_model=ItemSchema)\nasync def create_item(payload: ItemCreate, user=Depends(get_current_user)):\n    return await ItemService.insert(db, payload, owner_id=user.id)`
+            }
+        };
+
+        function openModal(type) {
+            document.getElementById('modal-title').textContent = modalData[type].title;
+            document.getElementById('modal-desc').textContent = modalData[type].desc;
+            document.getElementById('modal-code').textContent = modalData[type].code;
+            document.getElementById('project-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+        }
+
+        // 5. Copy Email Action
+        function copyEmail() {
+            navigator.clipboard.writeText('your.email@example.com');
+            const label = document.getElementById('copy-text');
+            label.textContent = 'Copied!';
+            setTimeout(() => label.textContent = 'Copy Email', 2000);
+        }
+    </script>
+</body>
+</html>
